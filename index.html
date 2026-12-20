@@ -432,8 +432,7 @@ P.inicio = () => {
     h('nav', { class: 'portas', 'aria-label': t.nome }, porta('bibliografia', t.bib, t.bibDesc), porta('painel', t.painel, t.painelDesc), porta('contribua', t.contribua, t.contribuaDesc)),
     h('figure', {}, colunas(true), h('figcaption', {}, h('span', {}, t.cascata + '. ' + t.cascataDica), legenda()))),
   h('section', { class: 'numeros' }, [[B.length, t.artigos], [A1 - A0 + 1, t.anos], [AUT.length, t.autores], [PER.length, t.periodicos]].map(([n, r]) => h('p', {}, h('b', {}, num(n)), r))),
-  h('section', { class: 'logos', 'aria-label': t.instituicoes },
-    LOGOS.map(([k, nome, u]) => h('a', { href: u, target: '_blank', rel: 'noopener' }, h('img', { class: k, src: DADOS.logos[k], alt: nome }))))];
+  faixaLogos()];
 };
 P.painel = () => {
   const t = T(), N = B.length, anos = conta(r => r.ano), pico = anos[0], areas = conta(r => r.area_cod), subs = conta(r => r.subarea_cod).slice(0, 10), idi = conta(r => r.idioma);
@@ -532,8 +531,11 @@ const blocoCitar = () => { const t = T(); return h('div', { class: 'caixote' }, 
   h('p', { lang: 'en', class: 'cita' }, `${R.autores} (${R.ano}). `, h('i', {}, R.titulo), ` [${R.tipo}]. ${R.editora}. `, fora(R.link, R.link)),
   h('p', { class: 'nota' }, t.licenca + ' ', fora(R.linkLicenca, R.licenca)),
   h('div', { class: 'acoes' }, botaoCopia(t.copiar, citaBase), botaoCopia(t.copiarBib, () => R.bibtex))); };
+// faixa de logos: página inicial e Sobre
+function faixaLogos() { const t = T(); return h('section', { class: 'logos', 'aria-label': t.instituicoes },
+    LOGOS.map(([k, nome, u]) => h('a', { href: u, target: '_blank', rel: 'noopener' }, h('img', { class: k, src: DADOS.logos[k], alt: nome })))); }
 P.sobre = () => { const t = T(); return [h('section', { class: 'pagina estreita' }, h('h1', {}, t.sTit), blocoCitar(), t.sSec.map(([titulo, ...partes]) => [h('h2', {}, titulo), partes.map(x => Array.isArray(x)
-  ? h('ul', { class: 'pontos' }, x.map(i => h('li', {}, [].concat(i).map(y => y.u ? fora(y.u, y.t) : y)))) : h('p', {}, x))]))]; };
+  ? h('ul', { class: 'pontos' }, x.map(i => h('li', {}, [].concat(i).map(y => y.u ? fora(y.u, y.t) : y)))) : h('p', {}, x))])), faixaLogos()]; };
 
 // ---------- moldura ----------
 const barraIdioma = h('div', { class: 'linguas', role: 'group', 'aria-label': 'Idioma / Language' });
