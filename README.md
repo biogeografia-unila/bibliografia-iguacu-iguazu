@@ -1,4 +1,4 @@
-# Bibliografia dos Parques Nacionais do Iguaçu e Iguazú
+# Bibliografia dos Parques Nacionais Iguaçu (Brasil) e Iguazú (Argentina)
 
 Portal com 446 artigos científicos revisados por pares (1973 a 2025) sobre o Parque Nacional do Iguaçu (Brasil) e o Parque Nacional Iguazú (Argentina), com busca, filtros, painel e link para cada artigo. A busca também usa as palavras dos resumos em inglês. Interface em português, espanhol e inglês.
 
